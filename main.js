@@ -1,0 +1,1 @@
+const fs=require('fs');const s=fs.readFileSync(0,'utf8');const lines=s.split('\n');if(lines.length&&lines[lines.length-1]==='')lines.pop();const out=lines.map(line=>{let q=false,c=1;for(let i=0;i<line.length;i++){const ch=line[i];if(ch==='"'){if(q&&line[i+1]==='"')i++;else q=!q;}else if(ch===','&&!q)c++;}return c;});process.stdout.write(out.join('\n')+(out.length?'\n':''));
